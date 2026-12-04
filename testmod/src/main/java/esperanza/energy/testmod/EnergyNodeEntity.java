@@ -20,6 +20,25 @@ final class EnergyNodeEntity extends BlockEntity {
         role = ((EnergyNodeBlock) state.getBlock()).role;
         storage = new EnergyFramework.Storage(EnergyFramework.globalRegistry().find("energy_framework_testmod:energy").orElseThrow(), 1000, 100, 100);
     }
+    esperanza.energy.EnergyStorage externalStorage() {
+        return new esperanza.energy.EnergyStorage() {
+            public EnergyFramework.EnergyType type() { return storage.type(); }
+            public long capacity() { return storage.capacity(); }
+            public long stored() { return storage.stored(); }
+            public long insert(long amount) {
+                if (amount < 0) throw new IllegalArgumentException("Negative amount");
+                long moved = role == EnergyNodeBlock.Role.GENERATOR ? 0 : storage.insert(amount);
+                if (moved > 0) setChanged();
+                return moved;
+            }
+            public long consume(long amount) {
+                if (amount < 0) throw new IllegalArgumentException("Negative amount");
+                long moved = role == EnergyNodeBlock.Role.CONSUMER ? 0 : storage.consume(amount);
+                if (moved > 0) setChanged();
+                return moved;
+            }
+        };
+    }
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         var snapshot = storage.snapshot();
