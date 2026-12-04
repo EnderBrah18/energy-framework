@@ -19,7 +19,12 @@ final class EnergyBlocks {
     static final Supplier<Block> BATTERY = BLOCKS.register("battery", () -> new EnergyNodeBlock(EnergyNodeBlock.Role.BATTERY, BlockBehaviour.Properties.of().strength(2)));
     static final Supplier<Block> CONSUMER = BLOCKS.register("consumer", () -> new EnergyNodeBlock(EnergyNodeBlock.Role.CONSUMER, BlockBehaviour.Properties.of().strength(2)));
     static final Supplier<BlockEntityType<EnergyNodeEntity>> NODE = ENTITIES.register("node", () -> BlockEntityType.Builder.of(EnergyNodeEntity::new, GENERATOR.get(), BATTERY.get(), CONSUMER.get()).build(null));
+    static void capabilities(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(esperanza.energy.neoforge.EnergyCapabilities.BLOCK, NODE.get(),
+            (node, side) -> node.externalStorage());
+    }
     static void register(IEventBus bus) {
+        bus.addListener(EnergyBlocks::capabilities);
         ITEMS.register("generator", () -> new BlockItem(GENERATOR.get(), new Item.Properties()));
         ITEMS.register("battery", () -> new BlockItem(BATTERY.get(), new Item.Properties()));
         ITEMS.register("consumer", () -> new BlockItem(CONSUMER.get(), new Item.Properties()));
