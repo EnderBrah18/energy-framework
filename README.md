@@ -58,3 +58,7 @@ EnergyCapabilities define contratos BLOCK (com face), ENTITY e ITEM. O Testmod r
 ## Comportamentos energéticos (0.7.0)
 
 EnergyBehaviors oferece regeneração explícita por chamada, multiplicadores racionais (eficiência ou bônus), conversão em lotes inteiros entre tipos distintos e preview sem mutação. Conversões respeitam os limites de ambos os reservatórios nativos. Eventos são callbacks por operação, após a alteração, apenas quando há movimento; exceções do listener não revertem a operação. O consumidor define frequência, regras e persistência. Não há tick global, conversão automática, modificadores persistentes ou integração transacional com implementações externas. A validação manual 0.6 confirmou persistência na própria versão e abertura do mundo anterior; migração dos saldos antigos não foi verificada.
+
+## Sincronização (0.8.0)
+
+EnergySync fornece payload NBT validado, pacote vanilla de block entity e publicação para clientes que acompanham o chunk. O Testmod envia o saldo inicial no carregamento e publica alterações a cada 5 ticks, sem enviar saldos inalterados. Capabilities de bloco rejeitam mutações no cliente. Clique com mão vazia: actionbar Client mostra réplica local e chat Server mostra saldo autoritativo. Compare em bateria isolada após 5 ticks. Não há pacotes de escrita do cliente. Entidades, itens, GUIs e sincronização privada por jogador ficam a cargo de integrações futuras. O quarto GameTest valida payload e pacote, não uma conexão real de dois clientes.
