@@ -54,9 +54,17 @@ public final class EnergyFramework {
         private final EnergyType type;
         private final long capacity;
         private long stored;
+        private final long maxInsert;
+        private final long maxConsume;
 
         public Storage(EnergyType type, long capacity) {
+            this(type, capacity, Long.MAX_VALUE, Long.MAX_VALUE);
+        }
+
+        public Storage(EnergyType type, long capacity, long maxInsert, long maxConsume) {
             this.type = Objects.requireNonNull(type);
+            this.maxInsert = nonNegative(maxInsert);
+            this.maxConsume = nonNegative(maxConsume);
             this.capacity = nonNegative(capacity);
         }
 
@@ -72,24 +80,41 @@ public final class EnergyFramework {
             return stored;
         }
 
+        public long maxInsert() { return maxInsert; }
+        public long maxConsume() { return maxConsume; }
+
+        public long simulateInsert(long amount) {
+            return Math.min(Math.min(nonNegative(amount), maxInsert), capacity - stored);
+        }
+
+        public long simulateConsume(long amount) {
+            return Math.min(Math.min(nonNegative(amount), maxConsume), stored);
+        }
+
         public long insert(long amount) {
-            long accepted = Math.min(nonNegative(amount), capacity - stored);
+            long accepted = simulateInsert(amount);
             stored += accepted;
             return accepted;
         }
 
         public long consume(long amount) {
-            long consumed = Math.min(nonNegative(amount), stored);
+            long consumed = simulateConsume(amount);
             stored -= consumed;
             return consumed;
         }
 
-        public long transferTo(Storage destination, long amount) {
+        public long simulateTransferTo(Storage destination, long amount) {
             nonNegative(amount);
+            Objects.requireNonNull(destination);
             if (destination == this || !type.equals(destination.type)) {
                 return 0;
             }
-            long transferred = destination.insert(Math.min(amount, stored));
+            return destination.simulateInsert(simulateConsume(amount));
+        }
+
+        public long transferTo(Storage destination, long amount) {
+            long transferred = simulateTransferTo(destination, amount);
+            destination.stored += transferred;
             stored -= transferred;
             return transferred;
         }
