@@ -50,7 +50,7 @@ public final class EnergyFramework {
         @Override public String toString() { return id; }
     }
 
-    public static final class Storage implements EnergyStorage {
+    public static final class Storage implements SimulatableEnergyStorage {
         private final EnergyType type;
         private final long capacity;
         private long stored;
