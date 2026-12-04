@@ -42,3 +42,7 @@ long moved = source.transferTo(target, 80); // 20
 
 - Integrar os reservatórios a blocos e persistir seus saldos no mundo.
 - Adicionar GameTests ao integrar blocos, ticks e salvamento. O núcleo em memória é coberto por testes JUnit.
+
+## Testmod (0.4.0)
+
+O subprojeto `testmod` produz um JAR separado. Instale ambos os JARs apenas na instância de testes. Com permissões de operador, use `/energytest reset`, `/energytest generate 100`, `/energytest preview 100`, `/energytest charge 100`, `/energytest deliver 100`, `/energytest consume 100` e `/energytest status`. O cenário é compartilhado no servidor e reiniciado ao encerrar; não há persistência nem ticks automáticos. Blocos físicos e GameTests de mundo ficam para a próxima etapa. O JAR principal não contém o testmod.
