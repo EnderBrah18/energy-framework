@@ -26,6 +26,18 @@ EnergyStorage battery = new EnergyFramework.Storage(type, 1000);
 battery.insert(100);
 ```
 
+## Operações avançadas (0.3.0)
+
+`Storage(type, capacity, maxInsert, maxConsume)` define limites por chamada, não por tick. O construtor anterior continua sem limites adicionais. `SimulatableEnergyStorage` é uma extensão opcional da interface anterior, com `simulateInsert` e `simulateConsume` sem mutação. `Storage.simulateTransferTo` prevê transferências entre reservatórios nativos; a execução respeita ambos os limites e conserva energia. Transferências genéricas entre implementações externas exigirão um contrato transacional futuro.
+
+```java
+var source = new EnergyFramework.Storage(type, 1000, 100, 50);
+var target = new EnergyFramework.Storage(type, 500, 20, 100);
+source.insert(100);
+long preview = source.simulateTransferTo(target, 80); // 20
+long moved = source.transferTo(target, 80); // 20
+```
+
 ## Pendências
 
 - Integrar os reservatórios a blocos e persistir seus saldos no mundo.
