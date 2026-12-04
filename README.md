@@ -54,3 +54,7 @@ A API fornece `snapshot()` e `restore(snapshot)` com validação de tipo e capac
 ## Integração NeoForge (0.6.0)
 
 EnergyCapabilities define contratos BLOCK (com face), ENTITY e ITEM. O Testmod registra o provedor de bloco; geradores só exportam, consumidores só importam, baterias fazem ambos. As faces têm a mesma política por enquanto. EnergyData registra um attachment e um componente persistente de Snapshot, que mods consumidores devem atualizar explicitamente; não são reservatórios mutáveis nem provedores automáticos. Não há integração automática com Forge Energy. GameTests de transferência, round trip NBT e capability são executados com :testmod:runGameTestServer no CI. O teste NBT não substitui um teste de fechamento real do mundo.
+
+## Comportamentos energéticos (0.7.0)
+
+EnergyBehaviors oferece regeneração explícita por chamada, multiplicadores racionais (eficiência ou bônus), conversão em lotes inteiros entre tipos distintos e preview sem mutação. Conversões respeitam os limites de ambos os reservatórios nativos. Eventos são callbacks por operação, após a alteração, apenas quando há movimento; exceções do listener não revertem a operação. O consumidor define frequência, regras e persistência. Não há tick global, conversão automática, modificadores persistentes ou integração transacional com implementações externas. A validação manual 0.6 confirmou persistência na própria versão e abertura do mundo anterior; migração dos saldos antigos não foi verificada.
