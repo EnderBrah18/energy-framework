@@ -13,7 +13,7 @@ import java.util.function.Supplier;
 public final class EnergyData {
     public static final Codec<EnergyFramework.Snapshot> SNAPSHOT = RecordCodecBuilder.create(i -> i.group(
         Codec.STRING.fieldOf("type").forGetter(EnergyFramework.Snapshot::typeId),
-        Codec.longRange(0, Long.MAX_VALUE).fieldOf("stored").forGetter(EnergyFramework.Snapshot::stored)
+        Codec.LONG.validate(value -> value >= 0 ? com.mojang.serialization.DataResult.success(value) : com.mojang.serialization.DataResult.error(() -> "Negative stored energy")).fieldOf("stored").forGetter(EnergyFramework.Snapshot::stored)
     ).apply(i, EnergyFramework.Snapshot::new));
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "energy_framework");
     private static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, "energy_framework");
