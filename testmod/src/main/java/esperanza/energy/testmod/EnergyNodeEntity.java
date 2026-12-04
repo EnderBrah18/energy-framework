@@ -15,6 +15,25 @@ final class EnergyNodeEntity extends BlockEntity {
     private static final Logger LOGGER = LogUtils.getLogger();
     final EnergyFramework.Storage storage;
     private final EnergyNodeBlock.Role role;
+    private long lastPublished = -1;
+    private void publishIfChanged() {
+        if (storage.stored() != lastPublished) {
+            esperanza.energy.neoforge.EnergySync.publish(this);
+            lastPublished = storage.stored();
+        }
+    }
+    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return esperanza.energy.neoforge.EnergySync.encode(storage);
+    }
+    @Override public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return esperanza.energy.neoforge.EnergySync.packet(this);
+    }
+    @Override public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        if (level != null && level.isClientSide) esperanza.energy.neoforge.EnergySync.apply(storage, tag);
+    }
+    @Override public void onDataPacket(net.minecraft.network.Connection connection, net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries) {
+        handleUpdateTag(packet.getTag(), registries);
+    }
     EnergyNodeEntity(BlockPos pos, BlockState state) {
         super(EnergyBlocks.NODE.get(), pos, state);
         role = ((EnergyNodeBlock) state.getBlock()).role;
@@ -27,12 +46,14 @@ final class EnergyNodeEntity extends BlockEntity {
             public long stored() { return storage.stored(); }
             public long insert(long amount) {
                 if (amount < 0) throw new IllegalArgumentException("Negative amount");
+                if (level == null || level.isClientSide) return 0;
                 long moved = role == EnergyNodeBlock.Role.GENERATOR ? 0 : storage.insert(amount);
                 if (moved > 0) setChanged();
                 return moved;
             }
             public long consume(long amount) {
                 if (amount < 0) throw new IllegalArgumentException("Negative amount");
+                if (level == null || level.isClientSide) return 0;
                 long moved = role == EnergyNodeBlock.Role.CONSUMER ? 0 : storage.consume(amount);
                 if (moved > 0) setChanged();
                 return moved;
@@ -57,7 +78,9 @@ final class EnergyNodeEntity extends BlockEntity {
         }
     }
     static void tick(Level level, BlockPos pos, BlockState state, EnergyNodeEntity node) {
-        if (level.isClientSide || level.getGameTime() % 20 != 0) return;
+        if (level.isClientSide) return;
+        if (level.getGameTime() % 5 == 0) node.publishIfChanged();
+        if (level.getGameTime() % 20 != 0) return;
         if (node.role == EnergyNodeBlock.Role.GENERATOR && node.storage.insert(100) > 0) node.setChanged();
         if (node.role == EnergyNodeBlock.Role.CONSUMER) {
             if (node.storage.consume(20) > 0) node.setChanged();
