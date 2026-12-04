@@ -26,3 +26,8 @@ jobs:
           name: energy-framework-minecraft-1.21.1-neoforge
           path: build/libs/energy-framework-*.jar
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: energy-framework-testmod-minecraft-1.21.1-neoforge
+          path: testmod/build/libs/testmod-*.jar
+          if-no-files-found: error
