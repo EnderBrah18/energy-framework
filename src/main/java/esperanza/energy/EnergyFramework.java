@@ -50,6 +50,14 @@ public final class EnergyFramework {
         @Override public String toString() { return id; }
     }
 
+    /** Immutable persistence payload; format version belongs to the serializer. */
+    public record Snapshot(String typeId, long stored) {
+        public Snapshot {
+            Objects.requireNonNull(typeId);
+            if (stored < 0) throw new IllegalArgumentException("Negative stored energy");
+        }
+    }
+
     public static final class Storage implements SimulatableEnergyStorage {
         private final EnergyType type;
         private final long capacity;
@@ -78,6 +86,17 @@ public final class EnergyFramework {
 
         public long stored() {
             return stored;
+        }
+
+        public Snapshot snapshot() { return new Snapshot(type.id(), stored); }
+
+        /** Restore exact balance, bypassing operation limits, without changing configuration. */
+        public void restore(Snapshot snapshot) {
+            Objects.requireNonNull(snapshot);
+            if (!type.id().equals(snapshot.typeId()) || snapshot.stored() > capacity) {
+                throw new IllegalArgumentException("Incompatible energy snapshot");
+            }
+            stored = snapshot.stored();
         }
 
         public long maxInsert() { return maxInsert; }
