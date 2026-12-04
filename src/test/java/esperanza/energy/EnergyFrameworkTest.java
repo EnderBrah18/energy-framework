@@ -1,0 +1,55 @@
+package esperanza.energy;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class EnergyFrameworkTest {
+    private final EnergyFramework framework = new EnergyFramework();
+    private final EnergyFramework.EnergyType type = framework.register("esperanza:arcane");
+
+    @Test
+    void validatesRegistrationAndFindsRegisteredTypes() {
+        assertSame(type, framework.find("esperanza:arcane").orElseThrow());
+        assertTrue(framework.find("esperanza:unknown").isEmpty());
+        assertThrows(IllegalArgumentException.class, () -> framework.register("esperanza:arcane"));
+        assertThrows(IllegalArgumentException.class, () -> framework.register("invalid"));
+    }
+
+    @Test
+    void capsInsertionAndConsumption() {
+        var storage = new EnergyFramework.Storage(type, 10);
+        assertEquals(10, storage.insert(Long.MAX_VALUE));
+        assertEquals(10, storage.consume(Long.MAX_VALUE));
+        assertEquals(0, storage.consume(1));
+    }
+
+    @Test
+    void transferPreservesEnergyAndRespectsCapacity() {
+        var source = new EnergyFramework.Storage(type, 10);
+        var destination = new EnergyFramework.Storage(type, 3);
+        source.insert(7);
+        assertEquals(3, source.transferTo(destination, 10));
+        assertEquals(4, source.stored());
+        assertEquals(3, destination.stored());
+        assertEquals(0, source.transferTo(destination, 4));
+    }
+
+    @Test
+    void rejectsIncompatibleTransfersAndNegativeAmounts() {
+        var source = new EnergyFramework.Storage(type, 10);
+        var otherType = framework.register("esperanza:kinetic");
+        var destination = new EnergyFramework.Storage(otherType, 10);
+        source.insert(5);
+        assertEquals(0, source.transferTo(destination, 5));
+        assertEquals(0, source.transferTo(source, 5));
+        assertThrows(IllegalArgumentException.class, () -> source.transferTo(destination, -1));
+        assertThrows(IllegalArgumentException.class, () -> source.insert(-1));
+        assertThrows(IllegalArgumentException.class, () -> source.consume(-1));
+        assertEquals(5, source.stored());
+        assertEquals(0, destination.stored());
+    }
+}

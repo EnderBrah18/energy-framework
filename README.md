@@ -1,0 +1,21 @@
+# Energy Framework
+
+Primeira API em desenvolvimento para os mods de Esperanza. O núcleo oferece registro de tipos de energia, armazenamento com capacidade definida, consumo e transferência entre reservatórios.
+
+## Núcleo inicial
+
+O [código Java](src/main/java/esperanza/energy/EnergyFramework.java) funciona em memória. Cada tipo tem um identificador no formato `namespace:nome`. Um reservatório aceita um único tipo, mede quantidades em unidades inteiras e começa vazio. Inserção e consumo devolvem a quantidade efetivamente processada. Uma transferência respeita o saldo da origem e o espaço no destino, devolvendo a quantidade movida. Tipos diferentes exigirão uma regra explícita de conversão.
+
+O núcleo foi projetado para ser chamado pela thread de jogo. A primeira integração poderá usar um gerador e um consumidor para verificar o fluxo completo dentro do Minecraft.
+
+## Ambiente reproduzível
+
+- Minecraft Java Edition **1.21.1**, NeoForge **21.1.268**, JDK **21 de 64 bits**, Gradle Wrapper **9.2.1** e ModDevGradle **2.0.149**.
+- No Codex, obtenha um JDK 21 portátil de um distribuidor oficial e extraia em uma pasta temporária. Aponte `JAVA_HOME` para essa pasta e `GRADLE_USER_HOME` para um cache fora do projeto. O Wrapper baixa a distribuição do Gradle e resolve as dependências. A Java Toolchain controla a versão usada para compilar e testar.
+- Da raiz deste projeto, execute `gradlew.bat --no-daemon build` no Windows ou `bash gradlew --no-daemon build` no Linux. O build executa testes JUnit e grava o mod em `build/libs/`.
+- O [workflow](.github/workflows/build.yml) provisiona JDK 21 no GitHub, roda o build e publica o JAR após a aprovação dos testes. A pasta do Energy Framework precisa ser a raiz do repositório GitHub. Em **Actions → Energy Framework CI → execução aprovada → Artifacts**, baixe o ZIP, extraia o JAR e coloque-o na pasta `mods` de uma instância 1.21.1 com NeoForge compatível.
+
+## Pendências
+
+- Integrar os reservatórios a blocos e persistir seus saldos no mundo.
+- Adicionar GameTests ao integrar blocos, ticks e salvamento. O núcleo em memória é coberto por testes JUnit.

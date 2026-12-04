@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="energy_framework"
+version="${modVersion}"
+displayName="Energy Framework"
+description="Typed energy storage and transfer API for Esperanza mods."
+
+[[dependencies.energy_framework]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="BOTH"
+
+[[dependencies.energy_framework]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,21.2)"
+side="BOTH"
