@@ -10,7 +10,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("energy_framework_testmod")
 @PrefixGameTestTemplate(false)
 public final class EnergyGameTests {
-    @GameTest(template = "empty", templateNamespace = "neoforge", timeoutTicks = 100)
+    @GameTest(template = "neoforge:empty", templateNamespace = "energy_framework_testmod", timeoutTicks = 100)
     public static void transfer(GameTestHelper helper) {
         helper.setBlock(new BlockPos(1,1,1), EnergyBlocks.GENERATOR.get());
         helper.setBlock(new BlockPos(2,1,1), EnergyBlocks.BATTERY.get());
@@ -19,7 +19,7 @@ public final class EnergyGameTests {
             helper.assertTrue(node.storage.stored() > 0, "Battery did not receive energy");
         });
     }
-    @GameTest(template = "empty", templateNamespace = "neoforge")
+    @GameTest(template = "neoforge:empty", templateNamespace = "energy_framework_testmod")
     public static void persistence(GameTestHelper helper) {
         var pos = new BlockPos(1,1,1);
         helper.setBlock(pos, EnergyBlocks.BATTERY.get());
@@ -32,7 +32,7 @@ public final class EnergyGameTests {
         helper.assertTrue(node.storage.stored() == 73, "NBT round trip lost energy");
         helper.succeed();
     }
-    @GameTest(template = "empty", templateNamespace = "neoforge")
+    @GameTest(template = "neoforge:empty", templateNamespace = "energy_framework_testmod")
     public static void capability(GameTestHelper helper) {
         var pos = new BlockPos(1,1,1);
         helper.setBlock(pos, EnergyBlocks.BATTERY.get());
