@@ -21,6 +21,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Compile, test and package
         run: bash ./gradlew --no-daemon clean build
+      - name: Run Minecraft GameTests
+        run: bash ./gradlew --no-daemon :testmod:runGameTestServer
       - uses: actions/upload-artifact@v4
         with:
           name: energy-framework-minecraft-1.21.1-neoforge
