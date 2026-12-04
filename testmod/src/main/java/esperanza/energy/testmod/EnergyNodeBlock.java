@@ -29,8 +29,9 @@ final class EnergyNodeBlock extends BaseEntityBlock {
         return level.isClientSide ? null : createTickerHelper(type, EnergyBlocks.NODE.get(), EnergyNodeEntity::tick);
     }
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof EnergyNodeEntity node) {
-            player.displayClientMessage(Component.literal(role + ": " + node.storage.stored() + "/1000 E"), true);
+        if (level.getBlockEntity(pos) instanceof EnergyNodeEntity node) {
+            if (!level.isClientSide) player.sendSystemMessage(Component.literal("Server: " + role + ": " + node.storage.stored() + "/1000 E"));
+            else player.displayClientMessage(Component.literal((level.isClientSide ? "Client: " : "Server: ") + role + ": " + node.storage.stored() + "/1000 E"), true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
