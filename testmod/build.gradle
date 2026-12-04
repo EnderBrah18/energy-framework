@@ -9,6 +9,10 @@ dependencies { implementation project(':') }
 neoForge {
     version = rootProject.neo_version
     runs {
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'energy_framework_testmod'
+        }
         client { client() }
         server { server(); programArgument '--nogui' }
     }
