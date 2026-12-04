@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+[[mods]]
+modId="energy_framework_testmod"
+version="0.4.0"
+displayName="Energy Framework Testmod"
+description="Development-only energy test tools."
+[[dependencies.energy_framework_testmod]]
+modId="energy_framework"
+type="required"
+versionRange="[0.4.0,0.5.0)"
+side="BOTH"
+[[dependencies.energy_framework_testmod]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,21.2)"
+side="BOTH"
+[[dependencies.energy_framework_testmod]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="BOTH"
