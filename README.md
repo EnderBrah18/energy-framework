@@ -50,3 +50,7 @@ O subprojeto `testmod` produz um JAR separado. Instale ambos os JARs apenas na i
 ## Persistência e blocos (0.5.0)
 
 A API fornece `snapshot()` e `restore(snapshot)` com validação de tipo e capacidade. O Testmod salva os saldos dos blocos em NBT versionado. Use /give @s energy_framework_testmod:generator, /give @s energy_framework_testmod:battery e /give @s energy_framework_testmod:consumer. Coloque-os adjacentes nessa ordem. A cada 20 ticks o gerador produz até 100 E, cada emissor transfere até 100 E e o consumidor utiliza até 20 E. Clique com a mão vazia para inspecionar. Quebrar o bloco descarta a energia; o item não carrega NBT energético. Para verificar persistência, isole uma bateria carregada, salve e reabra o mundo. Comandos virtuais anteriores continuam temporários. GameTests de mundo ainda pendentes.
+
+## Integração NeoForge (0.6.0)
+
+EnergyCapabilities define contratos BLOCK (com face), ENTITY e ITEM. O Testmod registra o provedor de bloco; geradores só exportam, consumidores só importam, baterias fazem ambos. As faces têm a mesma política por enquanto. EnergyData registra um attachment e um componente persistente de Snapshot, que mods consumidores devem atualizar explicitamente; não são reservatórios mutáveis nem provedores automáticos. Não há integração automática com Forge Energy. GameTests de transferência, round trip NBT e capability são executados com :testmod:runGameTestServer no CI. O teste NBT não substitui um teste de fechamento real do mundo.
