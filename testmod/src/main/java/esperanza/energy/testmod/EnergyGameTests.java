@@ -1,0 +1,44 @@
+package esperanza.energy.testmod;
+import esperanza.energy.neoforge.EnergyCapabilities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder("energy_framework_testmod")
+@PrefixGameTestTemplate(false)
+public final class EnergyGameTests {
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void transfer(GameTestHelper helper) {
+        helper.setBlock(new BlockPos(1,1,1), EnergyBlocks.GENERATOR.get());
+        helper.setBlock(new BlockPos(2,1,1), EnergyBlocks.BATTERY.get());
+        helper.succeedWhen(() -> {
+            var node = (EnergyNodeEntity) helper.getBlockEntity(new BlockPos(2,1,1));
+            helper.assertTrue(node.storage.stored() > 0, "Battery did not receive energy");
+        });
+    }
+    @GameTest(template = "empty")
+    public static void persistence(GameTestHelper helper) {
+        var pos = new BlockPos(1,1,1);
+        helper.setBlock(pos, EnergyBlocks.BATTERY.get());
+        var node = (EnergyNodeEntity) helper.getBlockEntity(pos);
+        node.storage.insert(73);
+        var registries = helper.getLevel().registryAccess();
+        var tag = node.saveWithoutMetadata(registries);
+        node.storage.consume(73);
+        node.loadWithComponents(tag, registries);
+        helper.assertTrue(node.storage.stored() == 73, "NBT round trip lost energy");
+        helper.succeed();
+    }
+    @GameTest(template = "empty")
+    public static void capability(GameTestHelper helper) {
+        var pos = new BlockPos(1,1,1);
+        helper.setBlock(pos, EnergyBlocks.BATTERY.get());
+        var storage = helper.getLevel().getCapability(EnergyCapabilities.BLOCK, helper.absolutePos(pos), Direction.UP);
+        helper.assertTrue(storage != null, "Missing capability");
+        helper.assertTrue(storage.insert(42) == 42 && storage.stored() == 42, "Capability insertion failed");
+        helper.succeed();
+    }
+}
