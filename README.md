@@ -15,6 +15,17 @@ O núcleo foi projetado para ser chamado pela thread de jogo. A primeira integra
 - Da raiz deste projeto, execute `gradlew.bat --no-daemon build` no Windows ou `bash gradlew --no-daemon build` no Linux. O build executa testes JUnit e grava o mod em `build/libs/`.
 - O [workflow](.github/workflows/build.yml) provisiona JDK 21 no GitHub, roda o build e publica o JAR após a aprovação dos testes. A pasta do Energy Framework precisa ser a raiz do repositório GitHub. Em **Actions → Energy Framework CI → execução aprovada → Artifacts**, baixe o ZIP, extraia o JAR e coloque-o na pasta `mods` de uma instância 1.21.1 com NeoForge compatível.
 
+## API pública (0.2.0)
+
+Use `EnergyFramework.globalRegistry()` para integrações entre mods. Registre cada identificador uma única vez no mod proprietário; consumidores consultam com `find`. Registros isolados continuam disponíveis para testes. Tipos com o mesmo identificador são equivalentes, mesmo em registros distintos. `EnergyStorage` permite implementações personalizadas de armazenamento de um único tipo. Todas as operações devem ocorrer na thread de jogo.
+
+```java
+var registry = EnergyFramework.globalRegistry();
+var type = registry.register("example:power");
+EnergyStorage battery = new EnergyFramework.Storage(type, 1000);
+battery.insert(100);
+```
+
 ## Pendências
 
 - Integrar os reservatórios a blocos e persistir seus saldos no mundo.

@@ -52,4 +52,23 @@ class EnergyFrameworkTest {
         assertEquals(5, source.stored());
         assertEquals(0, destination.stored());
     }
+    @Test
+    void sharedRegistryAndIdentifierEquality() {
+        var registry = new EnergyRegistry();
+        var first = new EnergyFramework(registry);
+        var second = new EnergyFramework(registry);
+        var registered = first.register("example:power");
+        assertSame(registered, second.find("example:power").orElseThrow());
+        assertSame(EnergyFramework.globalRegistry(), EnergyFramework.globalRegistry());
+        var equivalent = new EnergyRegistry().register("example:power");
+        assertEquals(registered, equivalent);
+        assertEquals(registered.hashCode(), equivalent.hashCode());
+        var source = new EnergyFramework.Storage(registered, 10);
+        var target = new EnergyFramework.Storage(equivalent, 10);
+        EnergyStorage storage = source;
+        storage.insert(6);
+        assertEquals(6, source.transferTo(target, 6));
+        assertEquals(0, storage.stored());
+        assertEquals(6, target.stored());
+    }
 }
