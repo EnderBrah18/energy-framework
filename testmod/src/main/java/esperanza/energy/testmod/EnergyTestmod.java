@@ -18,6 +18,7 @@ public final class EnergyTestmod {
     private EnergyFramework.Storage consumer;
 
     public EnergyTestmod(IEventBus modBus) {
+        EnergyBlocks.register(modBus);
         reset();
         NeoForge.EVENT_BUS.addListener(this::commands);
         NeoForge.EVENT_BUS.addListener(this::stopped);

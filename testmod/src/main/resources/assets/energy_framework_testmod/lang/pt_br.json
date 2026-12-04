@@ -1,0 +1,5 @@
+{
+  "block.energy_framework_testmod.generator": "Gerador de Energia Experimental",
+  "block.energy_framework_testmod.battery": "Bateria de Energia Experimental",
+  "block.energy_framework_testmod.consumer": "Consumidor de Energia Experimental"
+}

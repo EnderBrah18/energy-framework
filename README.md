@@ -46,3 +46,7 @@ long moved = source.transferTo(target, 80); // 20
 ## Testmod (0.4.0)
 
 O subprojeto `testmod` produz um JAR separado. Instale ambos os JARs apenas na instância de testes. Com permissões de operador, use `/energytest reset`, `/energytest generate 100`, `/energytest preview 100`, `/energytest charge 100`, `/energytest deliver 100`, `/energytest consume 100` e `/energytest status`. O cenário é compartilhado no servidor e reiniciado ao encerrar; não há persistência nem ticks automáticos. Blocos físicos e GameTests de mundo ficam para a próxima etapa. O JAR principal não contém o testmod.
+
+## Persistência e blocos (0.5.0)
+
+A API fornece `snapshot()` e `restore(snapshot)` com validação de tipo e capacidade. O Testmod salva os saldos dos blocos em NBT versionado. Use /give @s energy_framework_testmod:generator, /give @s energy_framework_testmod:battery e /give @s energy_framework_testmod:consumer. Coloque-os adjacentes nessa ordem. A cada 20 ticks o gerador produz até 100 E, cada emissor transfere até 100 E e o consumidor utiliza até 20 E. Clique com a mão vazia para inspecionar. Quebrar o bloco descarta a energia; o item não carrega NBT energético. Para verificar persistência, isole uma bateria carregada, salve e reabra o mundo. Comandos virtuais anteriores continuam temporários. GameTests de mundo ainda pendentes.
