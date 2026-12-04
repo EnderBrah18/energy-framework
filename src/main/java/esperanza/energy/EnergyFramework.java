@@ -1,44 +1,56 @@
 package esperanza.energy;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.regex.Pattern;
 
 /** In-memory energy registry. Use from the game thread. */
 public final class EnergyFramework {
-    private static final Pattern ID = Pattern.compile("[a-z0-9_.-]+:[a-z0-9_./-]+");
-    private final Map<String, EnergyType> types = new HashMap<>();
+    private static final EnergyRegistry GLOBAL = new EnergyRegistry();
+    private final EnergyRegistry registry;
+
+    /** Isolated registry, retained for compatibility and tests. */
+    public EnergyFramework() {
+        this(new EnergyRegistry());
+    }
+
+    public EnergyFramework(EnergyRegistry registry) {
+        this.registry = Objects.requireNonNull(registry);
+    }
+
+    /** Shared registry for integrations. Register each identifier once. */
+    public static EnergyRegistry globalRegistry() {
+        return GLOBAL;
+    }
 
     public EnergyType register(String id) {
-        if (!ID.matcher(id).matches()) {
-            throw new IllegalArgumentException("Invalid energy type ID: " + id);
-        }
-        EnergyType type = new EnergyType(id);
-        if (types.putIfAbsent(id, type) != null) {
-            throw new IllegalArgumentException("Energy type already registered: " + id);
-        }
-        return type;
+        return registry.register(id);
     }
 
     public Optional<EnergyType> find(String id) {
-        return Optional.ofNullable(types.get(id));
+        return registry.find(id);
     }
 
     public static final class EnergyType {
         private final String id;
 
-        private EnergyType(String id) {
+        EnergyType(String id) {
             this.id = id;
         }
 
         public String id() {
             return id;
         }
+
+        @Override public boolean equals(Object other) {
+            return other instanceof EnergyType type && id.equals(type.id);
+        }
+
+        @Override public int hashCode() { return id.hashCode(); }
+
+        @Override public String toString() { return id; }
     }
 
-    public static final class Storage {
+    public static final class Storage implements EnergyStorage {
         private final EnergyType type;
         private final long capacity;
         private long stored;
@@ -74,7 +86,7 @@ public final class EnergyFramework {
 
         public long transferTo(Storage destination, long amount) {
             nonNegative(amount);
-            if (destination == this || destination.type != type) {
+            if (destination == this || !type.equals(destination.type)) {
                 return 0;
             }
             long transferred = destination.insert(Math.min(amount, stored));
