@@ -39,27 +39,26 @@ final class EnergyNodeEntity extends BlockEntity {
         role = ((EnergyNodeBlock) state.getBlock()).role;
         storage = new EnergyFramework.Storage(EnergyFramework.globalRegistry().find("energy_framework_testmod:energy").orElseThrow(), 1000, 100, 100);
     }
-    esperanza.energy.EnergyStorage externalStorage() {
-        return new esperanza.energy.EnergyStorage() {
+    esperanza.energy.EnergyStorage externalStorage() { return external; }
+    private final esperanza.energy.EnergyStorage external = new esperanza.energy.EnergyStorage() {
             public EnergyFramework.EnergyType type() { return storage.type(); }
             public long capacity() { return storage.capacity(); }
             public long stored() { return storage.stored(); }
             public long insert(long amount) {
                 if (amount < 0) throw new IllegalArgumentException("Negative amount");
-                if (level == null || level.isClientSide) return 0;
+                if (level == null || level.isClientSide || isRemoved()) return 0;
                 long moved = role == EnergyNodeBlock.Role.GENERATOR ? 0 : storage.insert(amount);
                 if (moved > 0) setChanged();
                 return moved;
             }
             public long consume(long amount) {
                 if (amount < 0) throw new IllegalArgumentException("Negative amount");
-                if (level == null || level.isClientSide) return 0;
+                if (level == null || level.isClientSide || isRemoved()) return 0;
                 long moved = role == EnergyNodeBlock.Role.CONSUMER ? 0 : storage.consume(amount);
                 if (moved > 0) setChanged();
                 return moved;
             }
         };
-    }
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         var snapshot = storage.snapshot();
@@ -71,7 +70,7 @@ final class EnergyNodeEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         if (!tag.contains("energyVersion")) return;
         try {
-            if (tag.getInt("energyVersion") != 1 || !tag.contains("energyType", 8) || !tag.contains("energyStored", 4)) throw new IllegalArgumentException("Unsupported energy data");
+            if (!tag.contains("energyVersion", 3) || tag.getInt("energyVersion") != 1 || !tag.contains("energyType", 8) || !tag.contains("energyStored", 4)) throw new IllegalArgumentException("Unsupported energy data");
             storage.restore(new EnergyFramework.Snapshot(tag.getString("energyType"), tag.getLong("energyStored")));
         } catch (IllegalArgumentException e) {
             LOGGER.warn("Invalid test energy data at {}: {}", getBlockPos(), e.getMessage());

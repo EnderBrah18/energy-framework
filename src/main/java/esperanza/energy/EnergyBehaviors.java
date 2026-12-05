@@ -18,6 +18,9 @@ public final class EnergyBehaviors {
         }
         public long apply(long amount) {
             if (amount < 0) throw new IllegalArgumentException("Negative amount");
+            if (amount == 0 || numerator == 0) return 0;
+            if (numerator == denominator) return amount;
+            if (amount <= Long.MAX_VALUE / numerator) return amount * numerator / denominator;
             return BigInteger.valueOf(amount).multiply(BigInteger.valueOf(numerator))
                 .divide(BigInteger.valueOf(denominator)).min(BigInteger.valueOf(Long.MAX_VALUE)).longValueExact();
         }
