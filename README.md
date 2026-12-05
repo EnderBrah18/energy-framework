@@ -1,6 +1,6 @@
 # Energy Framework
 
-Primeira API em desenvolvimento para os mods de Esperanza. O núcleo oferece registro de tipos de energia, armazenamento com capacidade definida, consumo e transferência entre reservatórios.
+Primeira API para os mods de Esperanza. O núcleo oferece registro de tipos de energia, armazenamento com capacidade definida, consumo e transferência entre reservatórios.
 
 ## Núcleo inicial
 
@@ -44,11 +44,11 @@ Consulte as etapas abaixo e o [guia de integração](docs/integration.md) para c
 
 ## Testmod (0.4.0)
 
-O subprojeto `testmod` produz um JAR separado. Instale ambos os JARs apenas na instância de testes. Com permissões de operador, use `/energytest reset`, `/energytest generate 100`, `/energytest preview 100`, `/energytest charge 100`, `/energytest deliver 100`, `/energytest consume 100` e `/energytest status`. O cenário é compartilhado no servidor e reiniciado ao encerrar; não há persistência nem ticks automáticos. Blocos físicos e GameTests de mundo ficam para a próxima etapa. O JAR principal não contém o testmod.
+O subprojeto `testmod` produz um JAR separado. Instale ambos os JARs apenas na instância de testes. Com permissões de operador, use `/energytest reset`, `/energytest generate 100`, `/energytest preview 100`, `/energytest charge 100`, `/energytest deliver 100`, `/energytest consume 100` e `/energytest status`. O cenário é compartilhado no servidor e reiniciado ao encerrar; não há persistência nem ticks automáticos. O JAR principal não contém o testmod.
 
 ## Persistência e blocos (0.5.0)
 
-A API fornece `snapshot()` e `restore(snapshot)` com validação de tipo e capacidade. O Testmod salva os saldos dos blocos em NBT versionado. Use /give @s energy_framework_testmod:generator, /give @s energy_framework_testmod:battery e /give @s energy_framework_testmod:consumer. Coloque-os adjacentes nessa ordem. A cada 20 ticks o gerador produz até 100 E, cada emissor transfere até 100 E e o consumidor utiliza até 20 E. Clique com a mão vazia para inspecionar. Quebrar o bloco descarta a energia; o item não carrega NBT energético. Para verificar persistência, isole uma bateria carregada, salve e reabra o mundo. Comandos virtuais anteriores continuam temporários. GameTests de mundo ainda pendentes.
+A API fornece `snapshot()` e `restore(snapshot)` com validação de tipo e capacidade. O Testmod salva os saldos dos blocos em NBT versionado. Use /give @s energy_framework_testmod:generator, /give @s energy_framework_testmod:battery e /give @s energy_framework_testmod:consumer. Coloque-os adjacentes nessa ordem. A cada 20 ticks o gerador produz até 100 E, cada emissor transfere até 100 E e o consumidor utiliza até 20 E. Clique com a mão vazia para inspecionar. Quebrar o bloco descarta a energia; o item não carrega NBT energético. Para verificar persistência, isole uma bateria carregada, salve e reabra o mundo. Comandos virtuais anteriores continuam temporários.
 
 ## Integração NeoForge (0.6.0)
 
@@ -67,3 +67,7 @@ Validação 0.8.0: CI #98 aprovado (quatro GameTests); 13 testes manuais singlep
 ## Estabilização (0.9.0)
 
 Multiplicadores usam aritmética long quando segura e BigInteger quando necessário; resultados permanecem idênticos. EnergySync rejeita payload nulo. Testmod reutiliza wrapper de capability e impede mutações após remoção; valida tipo do campo de versão NBT. Quatro novos JUnit (incluindo 12 mil casos determinísticos) e um GameTest de capability obsoleta. Consulte o [guia de integração](docs/integration.md). Não há benchmark nem certificação multiplayer de dois clientes.
+
+## Preparação 1.0.0
+
+0.9.0: CI #112 e 21 testes manuais aprovados. Multiplayer com dois clientes permanece pendente. Consulte [versionamento e distribuição](docs/versioning.md), [integração](docs/integration.md) e [changelog](CHANGELOG.md). O CI gera JAR principal, Testmod separado e distribuição Maven de staging com fontes. A licença declarada permanece All Rights Reserved; publicação externa não autorizada. Release final aguarda validação.

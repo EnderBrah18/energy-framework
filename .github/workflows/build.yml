@@ -27,10 +27,15 @@ jobs:
           bash ./gradlew --no-daemon :testmod:runGameTestServer 2>&1 | tee gametest-output.log
           if grep -E 'No test functions were given|Failed to start the minecraft server' gametest-output.log; then exit 1; fi
           grep -Ei 'All 5 required tests passed' gametest-output.log
+      - name: Verify production JAR
+        run: |
+          jar tf build/libs/energy-framework-1.0.0.jar > jar-contents.txt
+          grep -Fxq 'esperanza/energy/EnergyFramework.class' jar-contents.txt
+          if grep -q 'esperanza/energy/testmod/' jar-contents.txt; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
           name: energy-framework-minecraft-1.21.1-neoforge
-          path: build/libs/energy-framework-*.jar
+          path: build/libs/energy-framework-1.0.0.jar
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
