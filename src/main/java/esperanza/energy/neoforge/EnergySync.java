@@ -17,7 +17,7 @@ public final class EnergySync {
     }
     /** Invalid or incompatible snapshots leave the existing balance intact. */
     public static boolean apply(EnergyFramework.Storage storage, CompoundTag tag) {
-        if (!tag.contains("energyType", 8) || !tag.contains("energyStored", 4)) return false;
+        if (tag == null || !tag.contains("energyType", 8) || !tag.contains("energyStored", 4)) return false;
         try {
             storage.restore(new EnergyFramework.Snapshot(tag.getString("energyType"), tag.getLong("energyStored")));
             return true;
