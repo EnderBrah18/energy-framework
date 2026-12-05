@@ -62,3 +62,5 @@ EnergyBehaviors oferece regeneração explícita por chamada, multiplicadores ra
 ## Sincronização (0.8.0)
 
 EnergySync fornece payload NBT validado, pacote vanilla de block entity e publicação para clientes que acompanham o chunk. O Testmod envia o saldo inicial no carregamento e publica alterações a cada 5 ticks, sem enviar saldos inalterados. Capabilities de bloco rejeitam mutações no cliente. Clique com mão vazia: actionbar Client mostra réplica local e chat Server mostra saldo autoritativo. Compare em bateria isolada após 5 ticks. Não há pacotes de escrita do cliente. Entidades, itens, GUIs e sincronização privada por jogador ficam a cargo de integrações futuras. O quarto GameTest valida payload e pacote, não uma conexão real de dois clientes.
+
+Validação 0.8.0: CI #98 aprovado (quatro GameTests); 13 testes manuais singleplayer aprovados. Multiplayer real com dois clientes permanece pendente, não certificado.
