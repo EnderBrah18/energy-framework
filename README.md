@@ -70,4 +70,4 @@ Multiplicadores usam aritmética long quando segura e BigInteger quando necessá
 
 ## Preparação 1.0.0
 
-0.9.0: CI #112 e 21 testes manuais aprovados. Multiplayer com dois clientes permanece pendente. Consulte [versionamento e distribuição](docs/versioning.md), [integração](docs/integration.md) e [changelog](CHANGELOG.md). O CI gera JAR principal, Testmod separado e distribuição Maven de staging com fontes. A licença declarada permanece All Rights Reserved; publicação externa não autorizada. Release final aguarda validação.
+0.9.0: CI #112 e 21 testes manuais aprovados. Multiplayer com dois clientes permanece pendente. Consulte [versionamento e distribuição](docs/versioning.md), [integração](docs/integration.md) e [changelog](CHANGELOG.md). O CI gera JAR principal e Testmod separado. Maven staging é opcional e não validado. A licença declarada permanece All Rights Reserved; publicação externa não autorizada. 1.0.0 integrada após CI #124 e cinco testes manuais finais aprovados. Multiplayer com dois clientes permanece pendente.
