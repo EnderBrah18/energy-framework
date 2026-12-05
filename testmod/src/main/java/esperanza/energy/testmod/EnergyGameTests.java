@@ -11,6 +11,18 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class EnergyGameTests {
     @GameTest(template = "empty", templateNamespace = "energy_framework_testmod")
+    public static void staleCapability(GameTestHelper helper) {
+        var pos = new BlockPos(1,1,1);
+        helper.setBlock(pos, EnergyBlocks.BATTERY.get());
+        var node = (EnergyNodeEntity) helper.getBlockEntity(pos);
+        var storage = node.externalStorage();
+        helper.assertTrue(storage == node.externalStorage(), "Provider allocated a new wrapper");
+        helper.assertTrue(storage.insert(42) == 42, "Live provider failed");
+        node.setRemoved();
+        helper.assertTrue(storage.insert(1) == 0 && storage.consume(1) == 0 && storage.stored() == 42, "Removed provider mutated");
+        helper.succeed();
+    }
+    @GameTest(template = "empty", templateNamespace = "energy_framework_testmod")
     public static void syncSnapshot(GameTestHelper helper) {
         var pos = new BlockPos(1,1,1);
         helper.setBlock(pos, EnergyBlocks.BATTERY.get());
@@ -21,6 +33,7 @@ public final class EnergyGameTests {
         helper.assertTrue(esperanza.energy.neoforge.EnergySync.apply(replica, tag) && replica.stored() == 73, "Sync snapshot failed");
         tag.putLong("energyStored", 1001);
         helper.assertTrue(!esperanza.energy.neoforge.EnergySync.apply(replica, tag) && replica.stored() == 73, "Invalid sync accepted");
+        helper.assertTrue(!esperanza.energy.neoforge.EnergySync.apply(replica, null), "Null sync accepted");
         helper.assertTrue(node.getUpdatePacket() != null, "Missing update packet");
         helper.succeed();
     }
