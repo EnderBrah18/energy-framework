@@ -10,6 +10,20 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("energy_framework_testmod")
 @PrefixGameTestTemplate(false)
 public final class EnergyGameTests {
+    @GameTest(template = "empty", templateNamespace = "energy_framework_testmod")
+    public static void syncSnapshot(GameTestHelper helper) {
+        var pos = new BlockPos(1,1,1);
+        helper.setBlock(pos, EnergyBlocks.BATTERY.get());
+        var node = (EnergyNodeEntity) helper.getBlockEntity(pos);
+        node.storage.insert(73);
+        var replica = new esperanza.energy.EnergyFramework.Storage(node.storage.type(), 1000);
+        var tag = node.getUpdateTag(helper.getLevel().registryAccess());
+        helper.assertTrue(esperanza.energy.neoforge.EnergySync.apply(replica, tag) && replica.stored() == 73, "Sync snapshot failed");
+        tag.putLong("energyStored", 1001);
+        helper.assertTrue(!esperanza.energy.neoforge.EnergySync.apply(replica, tag) && replica.stored() == 73, "Invalid sync accepted");
+        helper.assertTrue(node.getUpdatePacket() != null, "Missing update packet");
+        helper.succeed();
+    }
     @GameTest(template = "empty", templateNamespace = "energy_framework_testmod", timeoutTicks = 100)
     public static void transfer(GameTestHelper helper) {
         helper.setBlock(new BlockPos(1,1,1), EnergyBlocks.GENERATOR.get());

@@ -3,13 +3,13 @@ loaderVersion="[1,)"
 license="All Rights Reserved"
 [[mods]]
 modId="energy_framework_testmod"
-version="0.7.0"
+version="0.8.0"
 displayName="Energy Framework Testmod"
 description="Development-only energy test tools."
 [[dependencies.energy_framework_testmod]]
 modId="energy_framework"
 type="required"
-versionRange="[0.7.0,0.8.0)"
+versionRange="[0.8.0,0.9.0)"
 side="BOTH"
 [[dependencies.energy_framework_testmod]]
 modId="neoforge"
