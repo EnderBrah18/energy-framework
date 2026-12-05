@@ -1,9 +1,9 @@
 # Changelog
 
-## 1.0.0 — release candidate preparation
-- Consolidated public API and Maven staging distribution, source JAR and production/test separation.
+## 1.0.0 — stable
+- Consolidated public API and optional Maven staging configuration, source JAR and production/test separation.
 - No gameplay or save-format changes from 0.9.0.
-- Release validation pending; two-client multiplayer not certified.
+- CI #124 and all five final manual tests approved; two-client multiplayer not certified.
 
 ## 0.9.0
 - Arithmetic fast path, null sync rejection, stale capability protection, NBT validation.
