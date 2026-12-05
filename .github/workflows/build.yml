@@ -27,6 +27,30 @@ jobs:
           bash ./gradlew --no-daemon :testmod:runGameTestServer 2>&1 | tee gametest-output.log
           if grep -E 'No test functions were given|Failed to start the minecraft server' gametest-output.log; then exit 1; fi
           grep -Ei 'All 5 required tests passed' gametest-output.log
+      - name: Stage Maven distribution
+        run: |
+          bash ./gradlew --no-daemon publishLibraryPublicationToStagingRepository
+          test -f build/maven-repository/esperanza/energy/energy-framework/1.0.0/energy-framework-1.0.0.pom
+          test -f build/maven-repository/esperanza/energy/energy-framework/1.0.0/energy-framework-1.0.0.jar
+          test -f build/maven-repository/esperanza/energy/energy-framework/1.0.0/energy-framework-1.0.0-sources.jar
+          jar tf build/libs/energy-framework-1.0.0.jar > jar-contents.txt
+          grep -q '^esperanza/energy/EnergyFramework.class
+        with:
+          name: energy-framework-minecraft-1.21.1-neoforge
+          path: build/libs/energy-framework-1.0.0.jar
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: energy-framework-testmod-minecraft-1.21.1-neoforge
+          path: testmod/build/libs/testmod-*.jar
+          if-no-files-found: error
+ jar-contents.txt
+          if grep -q 'esperanza/energy/testmod/' jar-contents.txt; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: energy-framework-maven-1.0.0
+          path: build/maven-repository/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: energy-framework-minecraft-1.21.1-neoforge
