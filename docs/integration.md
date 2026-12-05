@@ -1,6 +1,6 @@
 # Guia de integração — Energy Framework 1.0.0
 
-Plataforma: Minecraft 1.21.1, NeoForge 21.1.268, Java 21. Dependência de compilação e runtime: JAR principal, nunca o Testmod. Para desenvolvimento local de outro mod, declare o JAR principal como dependência Gradle e declare energy_framework como dependência obrigatória no neoforge.mods.toml. Coordenadas Maven: `esperanza.energy:energy-framework:1.0.0`. O repositório Maven de staging é gerado pelo CI e pode ser extraído em um diretório local; não há publicação em servidor Maven público.
+Plataforma: Minecraft 1.21.1, NeoForge 21.1.268, Java 21. Dependência de compilação e runtime: JAR principal, nunca o Testmod. Para desenvolvimento local de outro mod, declare o JAR principal como dependência Gradle e declare energy_framework como dependência obrigatória no neoforge.mods.toml. Coordenadas Maven: `esperanza.energy:energy-framework:1.0.0`. Maven staging é opcional e não validado no CI atual; utilize o JAR principal aprovado como dependência local. Não há publicação em servidor Maven público.
 
 ## Contratos
 - Registre tipos namespaced uma vez no mod proprietário; consulte pelo registro global. Não registre tipos de outros mods.
